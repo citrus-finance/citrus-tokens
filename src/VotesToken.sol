@@ -9,10 +9,11 @@ contract VotesToken is ERC20Votes {
     string private _symbol;
     uint8 private immutable _decimals;
 
-    constructor(string memory name_, string memory symbol_, uint8 decimals_) {
+    constructor(string memory name_, string memory symbol_, uint8 decimals_, uint256 initialSupply_) {
         _name = name_;
         _symbol = symbol_;
         _decimals = decimals_;
+        _mint(msg.sender, initialSupply_);
     }
 
     function name() public view override returns (string memory) {
